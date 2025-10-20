@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextMetrics - Word Counter & Reading Time Estimator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons@4.29.2/dist/feather.min.js"></script>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Header with Theme Toggle -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <h1 class="header__title">
+                    <svg class="icon__feathericons icon--brand" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14,2 14,8 20,8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10,9 9,9 8,9"/>
+                    </svg>
+                    TextMetrics
+                </h1>
+                <button class="theme-toggle" id="theme-toggle" title="Toggle light/dark theme" aria-label="Theme toggle">
+                <!-- Sun Icon (visible in light mode) -->
+                <svg class="theme-icon sun-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <!-- Moon Icon (visible in dark mode) -->
+                <svg class="theme-icon moon-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Text Input Section -->
+            <section class="section__input" aria-label="Text input for analysis">
+                <div class="input__header">
+                    <h2 class="input__title">Enter Your Text</h2>
+                    <div class="input__controls">
+                        <button class="btn btn--secondary" id="clear-text" aria-label="Clear all text">
+                            <svg class="icon__feathericons" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                <polyline points="3,6 5,6 21,6"/>
+                                <path d="m19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"/>
+                            </svg>
+                            Clear
+                        </button>
+                        <button class="btn btn--secondary" id="paste-text" aria-label="Paste text from clipboard">
+                            <svg class="icon__feathericons" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                                <path d="m16,4h2a2,2 0 0,1 2,2v14a2,2 0 0,1 -2,2H6a2,2 0 0,1 -2,-2V6A2,2 0 0,1 6,4h2"/>
+                            </svg>
+                            Paste
+                        </button>
+                    </div>
+                </div>
+                <textarea
+                    id="text-input"
+                    class="input__textarea"
+                    placeholder="Type or paste your text here to analyze word count, character count, and reading time..."
+                    aria-label="Text input area"
+                ></textarea>
+            </section>
+
+            <!-- Faceted Navigation -->
+            <section class="section__filters" aria-label="Analysis filters">
+                <h3 class="filters__title">Analysis Options</h3>
+                <div class="filters__grid">
+                    <div class="filter__group">
+                        <label for="reading-speed" class="filter__label">
+                            <svg class="icon__feathericons" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="m12 1v6m0 6v6"/>
+                                <path d="m21 12h-6m-6 0H3"/>
+                            </svg>
+                            Reading Speed (WPM)
+                        </label>
+                        <select id="reading-speed" class="filter__select">
+                            <option value="200">Slow (200 WPM)</option>
+                            <option value="250" selected>Average (250 WPM)</option>
+                            <option value="300">Fast (300 WPM)</option>
+                            <option value="custom">Custom Speed</option>
+                        </select>
+                        <input type="number" id="custom-speed" class="filter__input filter__input--hidden" min="100" max="1000" placeholder="Enter WPM">
+                    </div>
+                    
+                    <div class="filter__group">
+                        <label class="filter__label">
+                            <svg class="icon__feathericons" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2z"/>
+                                <path d="M19 11h-4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2z"/>
+                                <path d="M5 11V7a7 7 0 0 1 14 0v4"/>
+                            </svg>
+                            Speaking Speed (WPM)
+                        </label>
+                        <select id="speaking-speed" class="filter__select">
+                            <option value="150">Slow (150 WPM)</option>
+                            <option value="180" selected>Average (180 WPM)</option>
+                            <option value="210">Fast (210 WPM)</option>
+                        </select>
+                    </div>
+
+                    <div class="filter__group">
+                        <label class="filter__label">
+                            <svg class="icon__feathericons" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                            Content Type
+                        </label>
+                        <select id="content-type" class="filter__select">
+                            <option value="general" selected>General Text</option>
+                            <option value="technical">Technical Writing</option>
+                            <option value="academic">Academic Paper</option>
+                            <option value="creative">Creative Writing</option>
+                            <option value="social">Social Media</option>
+                        </select>
+                    </div>
+
+                    <div class="filter__group filter__group--toggle">
+                        <label class="toggle__label">
+                            <input type="checkbox" id="include-spaces" class="toggle__input" checked>
+                            <span class="toggle__slider"></span>
+                            <span class="toggle__text">
+                                <svg class="icon__feathericons" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                    <rect x="3" y="11" width="18" height="2"/>
+                                </svg>
+                                Include spaces in character count
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Grid -->
+            <section class="section__results" aria-label="Text analysis results">
+                <div class="results__grid">
+                    <!-- Basic Metrics Card -->
+                    <div class="card card--metrics">
+                        <div class="card__header">
+                            <h3 class="card__title">
+                                <svg class="icon__feathericons" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                </svg>
+                                Basic Metrics
+                            </h3>
+                        </div>
+                        <div class="card__content">
+                            <div class="metric">
+                                <span class="metric__label">Words</span>
+                                <span class="metric__value" id="word-count">0</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric__label">Characters</span>
+                                <span class="metric__value" id="char-count">0</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric__label">Characters (no spaces)</span>
+                                <span class="metric__value" id="char-count-no-spaces">0</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric__label">Sentences</span>
+                                <span class="metric__value" id="sentence-count">0</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric__label">Paragraphs</span>
+                                <span class="metric__value" id="paragraph-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reading Time Card -->
+                    <div class="card card--reading-time">
+                        <div class="card__header">
+                            <h3 class="card__title">
+                                <svg class="icon__feathericons" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12,6 12,12 16,14"/>
+                                </svg>
+                                Reading Time
+                            </h3>
+                        </div>
+                        <div class="card__content">
+                            <div class="metric metric--large">
+                                <span class="metric__label">Silent Reading</span>
+                                <span class="metric__value" id="reading-time">0 min</span>
+                            </div>
+                            <div class="metric metric--large">
+                                <span class="metric__label">Speaking Time</span>
+                                <span class="metric__value" id="speaking-time">0 min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Platform Limits Card -->
+                    <div class="card card--platform-limits">
+                        <div class="card__header">
+                            <h3 class="card__title">
+                                <svg class="icon__feathericons" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                    <line x1="8" y1="21" x2="16" y2="21"/>
+                                    <line x1="12" y1="17" x2="12" y2="21"/>
+                                </svg>
+                                Platform Limits
+                            </h3>
+                        </div>
+                        <div class="card__content">
+                            <div class="platform">
+                                <span class="platform__name">Twitter/X</span>
+                                <div class="platform__limit">
+                                    <span class="platform__current" id="twitter-count">0</span>
+                                    <span class="platform__max">/280</span>
+                                </div>
+                                <div class="platform__bar">
+                                    <div class="platform__progress" id="twitter-progress"></div>
+                                </div>
+                            </div>
+                            <div class="platform">
+                                <span class="platform__name">Facebook Post</span>
+                                <div class="platform__limit">
+                                    <span class="platform__current" id="facebook-count">0</span>
+                                    <span class="platform__max">/63,206</span>
+                                </div>
+                                <div class="platform__bar">
+                                    <div class="platform__progress" id="facebook-progress"></div>
+                                </div>
+                            </div>
+                            <div class="platform">
+                                <span class="platform__name">LinkedIn Summary</span>
+                                <div class="platform__limit">
+                                    <span class="platform__current" id="linkedin-count">0</span>
+                                    <span class="platform__max">/2,000</span>
+                                </div>
+                                <div class="platform__bar">
+                                    <div class="platform__progress" id="linkedin-progress"></div>
+                                </div>
+                            </div>
+                            <div class="platform">
+                                <span class="platform__name">Meta Description</span>
+                                <div class="platform__limit">
+                                    <span class="platform__current" id="meta-count">0</span>
+                                    <span class="platform__max">/155</span>
+                                </div>
+                                <div class="platform__bar">
+                                    <div class="platform__progress" id="meta-progress"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keyword Analysis Card -->
+                    <div class="card card--keywords">
+                        <div class="card__header">
+                            <h3 class="card__title">
+                                <svg class="icon__feathericons" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="m21 21-4.35-4.35"/>
+                                </svg>
+                                Top Keywords
+                            </h3>
+                        </div>
+                        <div class="card__content">
+                            <div id="keyword-list" class="keyword__list">
+                                <div class="keyword__placeholder">
+                                    <svg class="icon__feathericons" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14,2 14,8 20,8"/>
+                                    </svg>
+                                    <p>Enter text to see keyword analysis</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__text">
+                TextMetrics - Built for writers and content creators
+            </p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

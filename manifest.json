@@ -1,0 +1,12 @@
+{
+  "name": "TextMetrics - Word Counter & Reading Time Estimator",
+  "short_name": "TextMetrics",
+  "description": "Professional word counter and reading time estimator for writers and content creators",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#4F46E5",
+  "orientation": "portrait-primary",
+  "categories": ["productivity", "utilities", "writing"],
+  "lang": "en-US"
+}
